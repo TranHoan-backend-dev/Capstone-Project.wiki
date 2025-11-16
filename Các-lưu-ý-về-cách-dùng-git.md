@@ -35,7 +35,9 @@ Sử dụng commit type như trên.
 **Regex:** &lt;commit type&gt;/&lt;name&gt;-...-&lt;name&gt;
 **Ví dụ: **feat/create-common-components
 
-## Sử dụng git hook
+---
+
+## **Sử dụng git hook**
 Dùng lệnh sau để chạy pre-commit, được cấu hình trong .githooks
 
 ```bash
