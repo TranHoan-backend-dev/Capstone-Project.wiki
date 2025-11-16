@@ -37,7 +37,7 @@ Sử dụng commit type như trên.
 
 ---
 
-## **Sử dụng git hook**
+## Sử dụng git hook
 Dùng lệnh sau để chạy pre-commit, được cấu hình trong .githooks
 
 ```bash
