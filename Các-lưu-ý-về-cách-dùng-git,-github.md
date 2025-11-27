@@ -1,4 +1,4 @@
-## Các loại Commit phổ biến
+## I. Các loại Commit phổ biến
 
 Danh sách các loại commit thường dùng và ý nghĩa của chúng:
 
@@ -28,7 +28,7 @@ Danh sách các loại commit thường dùng và ý nghĩa của chúng:
 
 ---
 
-## Quy tắc đặt tên nhánh (Branch Naming)
+## II. Quy tắc đặt tên nhánh (Branch Naming)
 
 Sử dụng commit type như trên.
 
@@ -37,7 +37,7 @@ Sử dụng commit type như trên.
 
 ---
 
-## Nguyên tắc dùng repo github
+## III. Nguyên tắc dùng repo github
 
 ### 1. Cấu trúc nhánh
 - main: Nhánh này dùng để release
