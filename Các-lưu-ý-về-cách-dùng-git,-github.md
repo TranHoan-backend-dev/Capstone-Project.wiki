@@ -36,3 +36,14 @@ Sử dụng commit type như trên.
 **Ví dụ: **feat/create-common-components
 
 ---
+
+## Nguyên tắc dùng repo github
+
+### 1. Cấu trúc nhánh
+- main: Nhánh này dùng để release
+- dev: Nhánh production
+- feat/**, refactor/**,...: Các nhánh làm việc riêng
+
+### 2. Khi code
+1. Khi code 1 tính năng, hoặc sửa code, tạo nhánh mới và đặt tên nhánh theo đúng quy tắc được đặt tên phía trên. Sau đó tạo Pull Request (PR) vào nhánh dev
+2. Khi PR, định danh rõ ràng label, ký tên (Assignee), gắn thẻ người review (HoanTXHE)
