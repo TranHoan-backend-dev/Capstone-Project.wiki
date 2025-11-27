@@ -1,33 +1,19 @@
-# Lưu ý trước khi code
+# **I. Lưu ý trước khi code**
 
-1. Khi chạy eureka server thì làm các bước sau:
+1. Đang cập nhật...
 
-- Vào edit configuration
-- Bật VM Options
-- Thêm dòng sau:
+2. Đang cập nhật...
 
-```bash
-# port: 9001, 9002, 9003, áp dụng cho từng instance
--Dspring.profiles.active=instance-(số thứ tự)
-```
-
-2. Cổng của APIGateway là 8080, service khác quy định cổng random bằng cách set cho server.port=0. Khi đó nếu muốn chạy nhiều instance của 1 service, chỉ cần copy configuration là được
-
-3. Tiền tố của api là v1/api/
-    Ví dụ: account service: localhost:8081/v1/api/accounts/**
-           notification service: localhost:8082/v1/api/notifications/**
+3. Đang cập nhật...
 
 4. Các services sau sẽ được triển khai:
 
-- Paper service (paper, tag, citation)
-- Account service (user, role, team, institution)
-- Notification
-- Reading service (reading list, reading workflow, annotation)
-- Group service (collection)
+- User service
+- Notification service
 
-# **Cách Tạo Multi-Module Gradle**
+# **II. Cách Tạo Multi-Module Gradle**
 
-**1. Chạy lệnh sau để tạo service con:**
+## **1. Chạy lệnh sau để tạo service con:**
 
 Đối với spring boot
 
@@ -37,7 +23,7 @@ nx generate @nxrocks/nx-spring-boot:project tên_service
 
 ---
 
-**2. Khi tạo project mới thì kiểm tra 2 file sau:**
+## **2. Khi tạo project mới thì kiểm tra 2 file sau:**
 apps/settings.gradle
 &lt;tên service vừa tạo&gt;/project.json
 
@@ -85,7 +71,7 @@ Thêm đoạn code sau vào project.json của service:
 
 ---
 
-**3. Cách build và chạy dự án**
+## **3. Cách build và chạy dự án**
 
 **Dùng lệnh sau để build:**
 
@@ -114,7 +100,7 @@ hoặc
 
 ---
 
-**4. Cách thêm plugin mới cho nx**
+## **4. Cách thêm plugin mới cho nx**
 
 Dùng lệnh sau:
 
