@@ -23,9 +23,11 @@ nx generate @nxrocks/nx-spring-boot:project tên_service
 
 ---
 
-## **2. Khi tạo project mới thì kiểm tra 2 file sau:**
-apps/settings.gradle
-&lt;tên service vừa tạo&gt;/project.json
+## **2. Khi tạo project mới thì kiểm tra các file**
+
+Các file cần kiểm tra:
+- apps/settings.gradle
+- &lt;tên service vừa tạo&gt;/project.json
 
 Kiểm tra 2 trường sau, chúng phải trùng khớp tên với nhau thì mới build được:
 
