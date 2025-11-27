@@ -27,7 +27,7 @@
 
 # **Cách Tạo Multi-Module Gradle**
 
-## Chạy lệnh sau để tạo service con:
+1. Chạy lệnh sau để tạo service con:
 
 Đối với spring boot
 
@@ -37,7 +37,7 @@ nx generate @nxrocks/nx-spring-boot:project tên_service
 
 ---
 
-## Khi tạo project mới thì kiểm tra 2 file sau:
+2. Khi tạo project mới thì kiểm tra 2 file sau:
 apps/settings.gradle
 &lt;tên service vừa tạo&gt;/project.json
 
@@ -85,9 +85,9 @@ Thêm đoạn code sau vào project.json của service:
 
 ---
 
-### **Cách build và chạy dự án**
+3. **Cách build và chạy dự án**
 
-#### Dùng lệnh sau để build:
+**Dùng lệnh sau để build:**
 
 ```bash
 nx build tên_service
@@ -99,7 +99,7 @@ hoặc đối với spring boot:
 nx run tên_service:build
 ```
 
-#### Chạy dự án:
+**Chạy dự án:**
 
 ```bash
 nx run tên_service:run
@@ -114,7 +114,7 @@ hoặc
 
 ---
 
-### **Cách thêm plugin mới cho nx**
+**Cách thêm plugin mới cho nx**
 
 Dùng lệnh sau:
 
