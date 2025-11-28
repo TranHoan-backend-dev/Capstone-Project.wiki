@@ -45,7 +45,7 @@ Sử dụng commit type như trên.
 - feat/**, refactor/**,...: Các nhánh làm việc riêng
 
 ### 2. Khi code
-1. Khi code 1 tính năng, hoặc sửa code, tạo nhánh mới và đặt tên nhánh theo đúng quy tắc được đặt tên phía trên. Sau đó tạo Pull Request (PR) vào nhánh dev
+1. Khi code 1 tính năng, hoặc sửa code, tạo nhánh mới và đặt tên nhánh theo đúng quy tắc được đặt tên phía trên. Sau đó tạo Pull Request (PR) vào nhánh dev. **Chú ý:** Phải mô tả rõ phần mình PR có nội dung là gì. Chi tiết có thể xem PR đầu tiên
 2. Khi PR, định danh rõ ràng label, ký tên (Assignee), gắn thẻ người review (HoanTXHE)
 3. Nếu có vấn đề gì như câu hỏi, phát hiện bug,... Nói chung là có bất cứ vấn đề phát sinh trong source code thì tạo issue trong tab Issue, gắn label, gắn người trả lời vào
 4. Nếu có issue về bug, defect, tạo nhánh từ issue đó rồi xử lý
