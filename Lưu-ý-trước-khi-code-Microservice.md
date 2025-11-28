@@ -13,9 +13,9 @@
 
 # **II. Cách Tạo Multi-Module Gradle**
 
-## **1. Chạy lệnh sau để tạo service con:**
+## **1. Tạo service con**
 
-Đối với spring boot
+Đối với spring boot thì chạy lệnh sau:
 
 ```bash
 nx generate @nxrocks/nx-spring-boot:project tên_service
@@ -23,7 +23,7 @@ nx generate @nxrocks/nx-spring-boot:project tên_service
 
 ---
 
-## **2. Khi tạo project mới thì kiểm tra các file**
+## **2. Kiểm tra các file sau khi tạo project**
 
 Các file cần kiểm tra:
 - apps/settings.gradle
