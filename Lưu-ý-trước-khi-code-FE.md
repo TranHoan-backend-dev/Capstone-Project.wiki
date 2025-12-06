@@ -1,10 +1,10 @@
 # Rules for working with Nextjs App Router
 
-Luôn ưu tiên **không sử dụng** 'use client' directive trong page.tsx của app trừ khi page component không thể composable.
+Luôn ưu tiên **không sử dụng** 'use client' trực tiếp trong page.tsx của app trừ khi page component không thể composable.
 
-Các component tương tác với Browser Native API, hoặc cần interactive với user thì nên **tách riêng** thành client component (sử dụng 'use client' directive ở line đầu tiên của file)
+Các component tương tác với Browser Native API, hoặc cần interactive với user thì nên **tách riêng** thành client component (sử dụng 'use client' trực tiếp ở dòng đầu tiên của file)
 
-layout.tsx **luôn là server component** để Nextjs chỉ render những component thay đổi giữa các page share chung layout (render {children} được pass là props của layout) tránh việc render lại full layout
+layout.tsx **luôn là server component** để Nextjs chỉ render những component thay đổi giữa các page chia sẻ chung layout (render {children} được pass là props của layout) tránh việc render lại full layout
 
 Tránh việc lưu state của component vào thẳng page.tsx
 
