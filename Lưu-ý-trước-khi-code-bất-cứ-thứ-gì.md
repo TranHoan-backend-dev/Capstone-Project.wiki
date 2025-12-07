@@ -1,1 +1,0 @@
-Cần ưu tiên **đọc trang này trước** để nắm rõ nguyên tắc, quy tắc quản lý mã nguồn, tránh việc không thống nhất phong cách quản lý và tổ chức mã nguồn
