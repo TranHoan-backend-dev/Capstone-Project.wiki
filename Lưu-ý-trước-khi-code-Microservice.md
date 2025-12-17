@@ -141,7 +141,7 @@ Dự án áp dụng **Clean Architecture** với định hướng **Modular Mono
 
 ---
 
-**Giải thích từng tầng**
+## **1. Giải thích từng tầng**
 
 ### 🔶 `adapter/` – Interface Adapter
 - Là entrypoint chính của ứng dụng: nhận request từ client qua `REST` hoặc `WebSocket`.
@@ -170,7 +170,7 @@ Dự án áp dụng **Clean Architecture** với định hướng **Modular Mono
 
 ---
 
-## Ưu điểm của kiến trúc này
+## **2. Ưu điểm của kiến trúc này**
 
 - **Tách biệt rõ ràng nghiệp vụ và hạ tầng**
 - **Dễ test**, vì logic nghiệp vụ không phụ thuộc framework
