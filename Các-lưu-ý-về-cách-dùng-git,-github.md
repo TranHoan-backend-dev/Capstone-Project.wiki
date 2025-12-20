@@ -50,3 +50,5 @@ Sử dụng commit type như trên.
 3. Nếu có vấn đề gì như câu hỏi, phát hiện bug,... Nói chung là có bất cứ vấn đề phát sinh trong source code thì tạo issue trong tab Issue, gắn label, gắn người trả lời vào
 4. Nếu có issue về bug, defect, tạo nhánh từ issue đó rồi xử lý
 5. Định danh milestone theo đúng giai đoạn của mình. Milestone được chia thành các Iteration, đọc thêm trong tài liệu Project Management Plan
+
+**Lưu ý**: Sau khi được merge, xóa nhánh luôn chứ không để lại
