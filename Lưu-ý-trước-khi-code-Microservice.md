@@ -1,19 +1,14 @@
 # **I. Lưu ý trước khi code**
 
-1. Đang cập nhật...
+1. Các services sau sẽ được triển khai:
 
-2. Đang cập nhật...
-
-3. Đang cập nhật...
-
-4. Các services sau sẽ được triển khai:
-
-- Auth service
-- Notification service
-- Alert Service
-- Admin Service
-- Customer Service
-- Email Service
+- Auth service: Quản lý nghiệp vụ phân quyền, xác thực
+- Notification service: Bộ điều phối thông báo hệ thống
+- Customer Service: Quản lý thông tin khách hàng
+- Email Service: Module gửi mail
+- Construction Service: Quản lý tài liệu công trình nước sạch
+- Organization Service: Quản lý nhân viên hệ thống
+- Infrastructure Service: Quản lý vật tư công trình nước sạch
 
 # **II. Cách Tạo Multi-Module Gradle**
 
