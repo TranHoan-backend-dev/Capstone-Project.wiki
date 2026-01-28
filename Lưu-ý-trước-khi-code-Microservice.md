@@ -10,6 +10,18 @@
 - Organization Service: Quản lý nhân viên hệ thống
 - Infrastructure Service: Quản lý vật tư công trình nước sạch
 
+2. Cổng của các component:
+- Eureka: 9000, 9001, 9002
+- API gateway: 8000
+- Keycloak: 8080
+- Next.js: 3000
+- Auth: 9003
+- Construction: 9004
+- Customer: 9005
+- Device: 9006
+- Notification: 9007
+- Organization: 9008
+
 # **II. Cách Tạo Multi-Module Gradle**
 
 ## **1. Tạo service con**
