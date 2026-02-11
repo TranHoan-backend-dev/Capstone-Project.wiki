@@ -21,6 +21,15 @@
 - Device: 9006
 - Notification: 9007
 - Organization: 9008
+- Image: 9009 (Xử lý việc upload ảnh lên GCS)
+
+3. Khi đi qua api gateway, tiền tố /api/v1 của các service được thay thế bằng tiền tố như sau:
+- Auth: /auth
+- Construction: /construction
+- Customer: /customer
+- Device: /d
+- Notification: /n
+- Organization: /org
 
 # **II. Cách Tạo Multi-Module Gradle**
 
