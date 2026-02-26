@@ -5,7 +5,7 @@
 - Auth service: Quản lý nghiệp vụ phân quyền, xác thực
 - Notification service: Bộ điều phối thông báo hệ thống
 - Customer Service: Quản lý thông tin khách hàng
-- Email Service: Module gửi mail
+- Email Service: Module gửi mail. Chạy bằng lệnh nx run email-service:serve
 - Construction Service: Quản lý tài liệu công trình nước sạch
 - Organization Service: Quản lý nhân viên hệ thống
 - Infrastructure Service: Quản lý vật tư công trình nước sạch
