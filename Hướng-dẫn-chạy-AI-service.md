@@ -27,7 +27,25 @@ python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 Sau đó mở:
 
 http://127.0.0.1:8000/docs
-# 4. API để Spring Boot gọi
+
+# 4. Cách chạy local trên SpringBoot
+Nếu chạy local thì vào đúng thư mục ai-service trước nhé. Sau đó tạo môi trường và chạy API bằng Python:
+
+cd Capstone-Project\ai-service
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
+
+Chạy xong mở:
+
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/health
+Bạn có thể nhắn tự nhiên hơn như này:
+
+Nếu muốn chạy local trước thì nhớ cd vào ai-service đã, rồi tạo .venv và chạy uvicorn. Lúc lên được thì vào /docs với /health để check.
+
+# 5. API để Spring Boot gọi
 AI service cung cấp 2 endpoint chính:
 
 GET /health
@@ -61,7 +79,7 @@ Kết quả trả về:
   ]
 }
 
-# 5. Cách tích hợp với Spring Boot
+# 6. Cách tích hợp với Spring Boot
 Spring Boot chỉ cần:
 
 nhận ảnh từ mobile/web
@@ -71,7 +89,7 @@ xử lý/lưu dữ liệu tiếp
 Ví dụ cấu hình trong Spring Boot:
 
 ai.service.base-url=http://127.0.0.1:8000
-# 6. Lưu ý
+# 7. Lưu ý
 
 Route / không được định nghĩa, nên mở root có thể ra 404 Not Found
 Dùng đúng:
