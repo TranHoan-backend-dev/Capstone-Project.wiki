@@ -1,7 +1,7 @@
 # 1. Vị trí module
 Trong repo nhóm, module AI được đặt tại:
 
-Capstone-Project/ai-service
+be/apps/ai-service
 # 2. Mục đích
 Module AI này cung cấp API để:
 
