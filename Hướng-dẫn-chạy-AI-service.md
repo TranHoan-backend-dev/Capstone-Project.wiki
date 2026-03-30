@@ -15,6 +15,7 @@ docker run --rm -p 8000:8000 nawaco-ai-service
 Sau khi chạy, mở:
 
 http://127.0.0.1:8000/docs
+
 http://127.0.0.1:8000/health
 # 3. Cách chạy local bằng Python
 Nếu không dùng Docker:
@@ -50,6 +51,7 @@ python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 Chạy xong mở:
 
 http://127.0.0.1:8000/docs
+
 http://127.0.0.1:8000/health
 Bạn có thể nhắn tự nhiên hơn như này:
 
