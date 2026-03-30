@@ -138,7 +138,7 @@ Docker Desktop đã mở chưa
 trạng thái có phải Engine running không
 
 # Chạy trên VPS:
-python3.10 -m venv .venv
-python3.10 -m pip install --upgrade pip setuptools wheel
-python3.10 -m pip install -r requirements.txt
+python3.10 -m venv .venv <br/>
+python3.10 -m pip install --upgrade pip setuptools wheel <br/>
+python3.10 -m pip install -r requirements.txt <br/>
 python3.10 -m uvicorn app.api:app --host 127.0.0.1 --port 8001 --reload
