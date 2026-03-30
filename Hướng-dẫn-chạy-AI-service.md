@@ -13,16 +13,26 @@ trả về kết quả OCR cho backend Spring Boot
 Khuyến nghị dùng Docker để tránh lỗi môi trường Python giữa các máy.
 
 Bước 1: vào thư mục module
+
 cd Capstone-Project\ai-service
+
 Bước 2: build image
+
 docker build --no-cache -t nawaco-ai-service .
+
 Bước 3: chạy container
+
 docker run --rm -p 8000:8000 nawaco-ai-service
+
 Bước 4: kiểm tra
+
 Mở các đường dẫn sau trên trình duyệt:
 
+
 http://127.0.0.1:8000/docs
+
 http://127.0.0.1:8000/health
+
 4. Cách chạy local bằng Python
 Chỉ dùng cách này khi máy đã có Python 3.10.
 
