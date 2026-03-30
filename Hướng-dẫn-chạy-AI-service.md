@@ -53,9 +53,7 @@ Chạy xong mở:
 http://127.0.0.1:8000/docs
 
 http://127.0.0.1:8000/health
-Bạn có thể nhắn tự nhiên hơn như này:
 
-Nếu muốn chạy local trước thì nhớ cd vào ai-service đã, rồi tạo .venv và chạy uvicorn. Lúc lên được thì vào /docs với /health để check.
 
 # 5. API để Spring Boot gọi
 AI service cung cấp 2 endpoint chính:
