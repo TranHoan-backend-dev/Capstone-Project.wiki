@@ -60,7 +60,8 @@ Kết quả trả về:
     }
   ]
 }
-5. Cách tích hợp với Spring Boot
+
+# 5. Cách tích hợp với Spring Boot
 Spring Boot chỉ cần:
 
 nhận ảnh từ mobile/web
@@ -70,7 +71,7 @@ xử lý/lưu dữ liệu tiếp
 Ví dụ cấu hình trong Spring Boot:
 
 ai.service.base-url=http://127.0.0.1:8000
-6. Lưu ý
+# 6. Lưu ý
 
 Route / không được định nghĩa, nên mở root có thể ra 404 Not Found
 Dùng đúng:
