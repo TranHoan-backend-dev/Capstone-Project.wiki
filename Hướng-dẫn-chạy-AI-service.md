@@ -2,82 +2,76 @@
 Trong repo nhóm, module AI được đặt tại:
 
 Capstone-Project/ai-service
-# 2. Cách chạy khuyến nghị: Docker
-Vào thư mục AI service:
+# 2. Mục đích
+Module AI này cung cấp API để:
 
-cd ai-service
-Build image:
+kiểm tra trạng thái service
+nhận ảnh đồng hồ nước
+xử lý YOLO + PaddleOCR
+trả về kết quả OCR cho backend Spring Boot
+# 3. Cách chạy khuyến nghị: Docker
+Khuyến nghị dùng Docker để tránh lỗi môi trường Python giữa các máy.
 
-docker build --no-cache -t nawaco-ai-service .
-Run container:
-
-docker run --rm -p 8000:8000 nawaco-ai-service
-Sau khi chạy, mở:
-
-http://127.0.0.1:8000/docs
-
-http://127.0.0.1:8000/health
-# 3. Cách chạy local bằng Python
-Nếu không dùng Docker:
-
-cd ai-service
-
-python -m venv .venv
-
-.venv\Scripts\activate
-
-pip install -r requirements.txt
-
-python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
-
-Sau đó mở:
-
-http://127.0.0.1:8000/docs
-
-# 4. Cách chạy local trên SpringBoot
-Nếu chạy local thì vào đúng thư mục ai-service trước nhé. Sau đó tạo môi trường và chạy API bằng Python:
-
+Bước 1: vào thư mục module
 cd Capstone-Project\ai-service
-
-python -m venv .venv
-
-.venv\Scripts\activate
-
-pip install -r requirements.txt
-
-python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
-
-
-Chạy xong mở:
+Bước 2: build image
+docker build --no-cache -t nawaco-ai-service .
+Bước 3: chạy container
+docker run --rm -p 8000:8000 nawaco-ai-service
+Bước 4: kiểm tra
+Mở các đường dẫn sau trên trình duyệt:
 
 http://127.0.0.1:8000/docs
-
 http://127.0.0.1:8000/health
+4. Cách chạy local bằng Python
+Chỉ dùng cách này khi máy đã có Python 3.10.
 
+Bước 1: vào thư mục module
+cd Capstone-Project\ai-service
+Bước 2: tạo virtual environment bằng Python 3.10
+Nếu máy có nhiều phiên bản Python, ưu tiên dùng:
 
+py -3.10 -m venv .venv
+Nếu máy chỉ có sẵn Python 3.10 mặc định thì có thể dùng:
+
+python -m venv .venv
+Bước 3: kích hoạt môi trường
+.venv\Scripts\activate
+Bước 4: cài dependency
+python -m pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+Bước 5: chạy API
+python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
+Bước 6: kiểm tra
+Mở:
+
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/health
 # 5. API để Spring Boot gọi
-AI service cung cấp 2 endpoint chính:
-
+## 5.1 Kiểm tra service
 GET /health
-POST /predict
-Kiểm tra service sống
+Ví dụ:
 
 GET http://127.0.0.1:8000/health
 Kết quả:
 
-{"status":"ok"}
-Gửi ảnh để OCR
+{
+  "status": "ok"
+}
+## 5.2 Gửi ảnh để OCR
+POST /predict
+Content-Type: multipart/form-data
+file=<image>
+Ví dụ:
 
 POST http://127.0.0.1:8000/predict
-Content-Type: multipart/form-data
-file=<uploaded image>
 Kết quả trả về:
 
 {
   "filename": "test.jpg",
   "results": [
     {
-      "box": [258,472,721,583],
+      "box": [258, 472, 721, 583],
       "label": "Current_pointer_reading_region",
       "text": "0008879",
       "yolo_conf": 0.76,
@@ -88,23 +82,47 @@ Kết quả trả về:
     }
   ]
 }
-
 # 6. Cách tích hợp với Spring Boot
-Spring Boot chỉ cần:
+Spring Boot không chạy trực tiếp module Python này.
+Spring Boot chỉ cần gọi HTTP API sang AI service.
 
-nhận ảnh từ mobile/web
-gửi ảnh đó sang AI service bằng multipart request
-nhận JSON kết quả OCR
-xử lý/lưu dữ liệu tiếp
-Ví dụ cấu hình trong Spring Boot:
+Luồng tích hợp:
+
+Spring Boot nhận ảnh từ mobile/web
+Spring Boot gửi ảnh sang AI service bằng multipart request
+AI service xử lý và trả JSON kết quả
+Spring Boot xử lý/lưu dữ liệu tiếp
+Ví dụ cấu hình:
 
 ai.service.base-url=http://127.0.0.1:8000
-# 7. Lưu ý
-
-Route / không được định nghĩa, nên mở root có thể ra 404 Not Found
-Dùng đúng:
+# 7. Lưu ý quan trọng
+Khuyến nghị dùng Docker để chạy module AI.
+Nếu chạy local bằng Python, nên dùng Python 3.10.
+Nếu dùng Python 3.12/3.13 có thể bị lỗi cài dependency, đặc biệt ở numpy.
+Lần chạy đầu tiên, PaddleOCR có thể tự tải model nên sẽ chậm hơn bình thường.
+Nếu dùng Docker thì Docker Desktop phải ở trạng thái Engine running.
+Các endpoint chính:
 /docs
 /health
 /predict
-Lần chạy đầu tiên, PaddleOCR có thể tự tải model nên sẽ chậm hơn
-Nếu dùng Docker thì cần Docker Desktop ở trạng thái Engine running
+# 8. Troubleshooting
+Lỗi cài dependency bằng pip
+Nguyên nhân thường là do dùng sai phiên bản Python.
+
+Cách xử lý:
+
+dùng Python 3.10
+hoặc chạy bằng Docker
+Lỗi không chạy được uvicorn
+Nguyên nhân:
+
+dependency chưa cài xong
+Cách xử lý:
+
+python -m pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+Lỗi Docker không chạy
+Kiểm tra:
+
+Docker Desktop đã mở chưa
+trạng thái có phải Engine running không
