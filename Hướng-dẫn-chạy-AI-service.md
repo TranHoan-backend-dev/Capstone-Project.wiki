@@ -33,7 +33,7 @@ http://127.0.0.1:8000/docs
 
 http://127.0.0.1:8000/health
 
-4. Cách chạy local bằng Python
+# 4. Cách chạy local bằng Python
 Chỉ dùng cách này khi máy đã có Python 3.10.
 
 Bước 1: vào thư mục module
