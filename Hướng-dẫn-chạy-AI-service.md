@@ -47,8 +47,11 @@ Nếu máy chỉ có sẵn Python 3.10 mặc định thì có thể dùng:
 python -m venv .venv
 Bước 3: kích hoạt môi trường
 .venv\Scripts\activate
+
 Bước 4: cài dependency
+
 python -m pip install --upgrade pip setuptools wheel
+
 pip install -r requirements.txt
 Bước 5: chạy API
 python -m uvicorn app.api:app --host 127.0.0.1 --port 8000
